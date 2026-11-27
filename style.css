@@ -1438,38 +1438,96 @@ main { overflow-x: clip; }   /* båndene går ud til kanten uden at give vandret
     line-height: 1.05;
 }
 
-.board-list {
-    list-style: none;
+/* Øverst gruppebilledet med forpersonen og næstforpersonen ved siden af, i samme højde */
+.board-top {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1.5rem 1rem;
+    grid-template-columns: minmax(0, 2.15fr) repeat(2, minmax(0, 1fr));
+    gap: 1rem;
 }
 
-.board-photo {
-    display: grid;
-    place-items: center;
-    width: 120px;
-    aspect-ratio: 1;
-    margin-bottom: 0.9rem;
-    object-fit: cover;
-    border: 1px dashed var(--border-strong);
-    background: var(--surface);
-    color: var(--text-muted);
-    font: 0.8rem var(--font-display);
+.board-top figure,
+.board-rest figure { margin: 0; }
+
+.board-top img,
+.board-rest img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
 }
 
-img.board-photo { border: 0; }
-
-.board-role {
+.board-top figcaption,
+.board-rest figcaption {
+    margin-top: 0.6rem;
     color: var(--blue);
     font: 600 0.875rem var(--font-display);
 }
 
-.board-name {
-    margin-top: 0.2rem;
-    font-size: 1.1rem;
-    font-weight: 600;
+.board-lead {
+    display: flex;
+    flex-direction: column;
 }
+
+.board-lead img {
+    flex: 1 1 0;
+    min-height: 0;
+    object-fit: cover;
+    object-position: 50% 15%;
+}
+
+.board-lead figcaption { font-size: 1rem; }
+
+/* Gruppebilledet: fjollebilledet ligger ovenpå og toner frem, når knappen er trykket (eller ved hover på desktop) */
+.board-group { position: relative; }
+
+.board-group .board-group-fjol {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.board-group:has(.board-swap[aria-pressed="true"]) .board-group-fjol { opacity: 1; }
+
+@media (hover: hover) {
+    .board-group:not(.no-peek):has(.board-swap:hover) .board-group-fjol { opacity: 1; }
+}
+
+.board-swap {   /* en <button> med sidens skrå knapform (de andre knapper er links) */
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    border: 0;
+    background: none;
+    font-family: inherit;
+    min-height: 40px;
+    padding: 0.5rem 1.4rem;
+    font-size: 0.9rem;
+}
+
+/* Kassereren og de menige i en række. Hver post har en streg over sin betegnelse, og de menige deler én over alle seks */
+.board-rest {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 1rem 0.75rem;
+    margin-top: 2rem;
+}
+
+.board-menige {
+    grid-column: 2 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    row-gap: 0.75rem;
+}
+
+.board-menige figcaption { grid-column: 1 / -1; }
+
+.board-rest figcaption {
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border-strong);
+}
+
+.board-menige figcaption { margin-top: -0.15rem; }   /* gitterets rækkeafstand er lidt større end billedets afstand til teksten */
 
 .site-note {
     display: flex;
@@ -1495,7 +1553,9 @@ img.board-photo { border: 0; }
 .site-note p { line-height: 1.5; }
 
 @media (max-width: 1000px) {
-    .board-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .board-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .board-group { grid-column: 1 / -1; }
+    .board-lead img { flex: none; aspect-ratio: 4 / 5; }
     .about-page-media {
         grid-template-columns: 1fr 1fr;
         grid-template-rows: none;
@@ -1508,7 +1568,8 @@ img.board-photo { border: 0; }
 }
 
 @media (max-width: 680px) {
-    .board-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .board-rest { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .board-swap { left: 0.5rem; bottom: 0.5rem; min-height: 36px; padding: 0.4rem 1.1rem; font-size: 0.8rem; }
     .about-om-os { padding-top: var(--section-y); }
     .about-card { padding: 1.25rem; }
     .board-band { padding: var(--section-y) 1rem; }
