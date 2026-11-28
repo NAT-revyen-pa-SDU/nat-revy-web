@@ -1477,6 +1477,17 @@ main { overflow-x: clip; }   /* båndene går ud til kanten uden at give vandret
 
 .board-lead figcaption { font-size: 1rem; }
 
+/* Navnet under posten (kun forpersonen og næstforpersonen). Et tomt felt vises ikke */
+.board-name {
+    display: block;
+    margin-top: 0.15rem;
+    color: var(--text);
+    font: 600 1.3rem var(--font-display);
+    letter-spacing: -0.01em;
+}
+
+.board-name:empty { display: none; }
+
 /* Gruppebilledet: fjollebilledet ligger ovenpå og toner frem, når knappen er trykket (eller ved hover på desktop) */
 .board-group { position: relative; }
 
@@ -1569,6 +1580,7 @@ main { overflow-x: clip; }   /* båndene går ud til kanten uden at give vandret
 
 @media (max-width: 680px) {
     .board-rest { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .board-name { font-size: 1.05rem; }
     .board-swap { left: 0.5rem; bottom: 0.5rem; min-height: 36px; padding: 0.4rem 1.1rem; font-size: 0.8rem; }
     .about-om-os { padding-top: var(--section-y); }
     .about-card { padding: 1.25rem; }
